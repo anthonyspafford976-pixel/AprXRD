@@ -1,34 +1,60 @@
-# AprXRD
+# <img src="bin/web_ui/avatar-256.png" width="56" height="56" alt="晶体猫"> AprXRD
 
-AprXRD 是面向已知物相的本地粉末 X 射线衍射桌面工作站。可以比较多份谱图、拟合特征峰、分析择优取向，或调用 GSAS-II 做 Rietveld 全谱精修。首次使用时个人物相库为空。
+AprXRD 是个在本机看粉末 XRD 谱图的小工作站，可以比较峰位和峰宽、分析择优取向，也可以用已知物相的 CIF 做全谱精修。
 
-## Windows 快速开始
+## [直接下载 Windows 便携版](https://github.com/anthonyspafford976-pixel/AprXRD/releases/latest)
 
-1. 将本仓库放在可写目录。快速分析需要 Python 3.10+、NumPy 和 SciPy。双击 `1_双击启动精修界面.bat`。可用环境变量 `APRXRD_PYTHON` 指定解释器。
-2. 点 **导入谱图**。支持单扫描 Bruker RAW 及 XY、XYE、TXT、DAT。文本至少有 20 行，依次为递增的 2θ（度）、计数、可选的强度标准差。选峰窗口即可拟合；择优取向还需要 CIF 生成的反射表或手动输入的参考反射。
-3. 全谱精修需要单独安装 GSAS-II 和配套 Python，运行 `0_首次使用_环境自检.bat` 后重新启动工作站。切到 **Rietveld 精修**，勾选谱图，点 **添加 CIF**，选择仪器参数与辐射源。可导入实验用 `.instprm`，无文件时提供内置 Cu Kα 模板。按实验条件选择粉末或层状模式并开始精修。层状模式把有序列表中的第一相作为织构主相。
-4. 如果想先试用，点 **载入通用合成示例**。工作站用线性背景和四个伪 Voigt 峰生成临时谱图，可直接试做特征峰拟合。点 **临时示例 · 退出** 返回个人工作区。
+在发布页下载 `AprXRD-v1.0.0-win64-portable.zip`。**解压整个 ZIP，双击 `AprXRD.exe`，就能做快速峰分析。** 要做 **Rietveld 全谱精修**，请另外安装免费开源的 **GSAS-II**。AprXRD 启动时会自动检测，看到「GSAS-II 就绪」就可以开始配精修任务了。
 
-## 文件与记忆
+![AprXRD 界面](docs/screenshot.png)
 
-| 位置 | 内容 |
-| --- | --- |
-| `%LOCALAPPDATA%\AprXRD\settings.json` | 版本 1 的本地配置，包含库记录、有序选相、精修参数、快速分析辐射设置和最近 20 条谱图路径。 |
-| `%LOCALAPPDATA%\AprXRD\library\<id>\` | 用户导入的 CIF 或仪器文件副本。库记录保存原文件名、显示名和 SHA-256。可用 `APRXRD_CONFIG_DIR` 同时覆盖配置与库的父目录。 |
-| `input_data/` | 当前工作区的谱图副本。最近谱图记录使用工作区相对路径。 |
-| `results/` | 每次精修的报告、轮廓、反射表和工程。可交付的 GPX 须通过原生复算。 |
+## 三步上手
 
-在精修设置中可以改名、移除库副本，并用上下箭头调整已选物相顺序。重新打开工作站会恢复上次选择及最近可用的谱图。库文件丢失或内容改变时保留条目和相序，点击 **重新定位** 选择与原摘要匹配的文件。最近谱图的工作区副本丢失时，可选择同格式谱图重新导入。
+1. **解压全包。** 选一个能写入文件的目录。AprXRD 会在这里保存导入的谱图副本和精修结果。
+2. **先试一条合成谱。** 双击 `AprXRD.exe`，点「载入通用合成示例」，保留默认峰区，点「批量拟合」。结果表里能读到峰位和半高宽（FWHM），切到「局部叠加」可以放大看拟合线。
+3. **换上自己的样品。** 点「临时示例 · 退出」，再把谱图拖进窗口，或点「导入谱图」。看峰位和峰宽只需谱图。做取向分析时可点「导入 CIF」生成参考反射。做全谱精修时到「Rietveld 精修」里添加 CIF，按实验需要排好物相顺序。个人 CIF 库和选好的相序下次打开还在。
 
-## 命令行与测试
+## 常见问题
 
-双击 `2_命令行批量模式.bat` 交互选择输入，或在 PowerShell 中运行 `.\2_命令行批量模式.bat --config .\job_config.json` 复跑已保存的配置。配置顶层为 `jobs` 数组，每项包含 `patterns`、有序的 `phases`、`mode`，以及可选的 `instrument`、`radiation`。手写配置可使用包内相对路径；桌面端保存的配置通过库 ID 引用 CIF 和仪器。
+**只把 EXE 拖到桌面，怎么打不开了？**
 
-在仓库根目录用 GSAS-II 的 Python 运行下列命令。工作站测试使用独立临时库，JavaScript 语法检查需要 Node.js。
+晶体猫也得带工具箱。`AprXRD.exe` 要和 `bin`、`runtime` 留在同一目录。想从桌面启动，给 EXE 建个快捷方式就行。
+
+**怎么没把 GSAS-II 也装进包里？**
+
+比两条谱的峰位，包里的工具已经够用。GSAS-II 有自己的一套 Python 环境，单独安装后可以独立更新，组里装过的电脑也省得再存一份。
+
+**双击后，Windows 弹出 SmartScreen 蓝框怎么办？**
+
+这个版本的启动器没有代码签名。先确认 ZIP 来自上面的项目发布页，并核对该版本的 SHA-256。确认后，如果蓝框提供「更多信息」和「仍要运行」，可以用这两个按钮启动，无需关掉 SmartScreen。
+
+<details>
+<summary>GSAS-II 安装与环境要求</summary>
+
+便携版面向 Windows 10/11 x64，随包提供快速分析用的 Python、NumPy 和 SciPy。工作站会打开本机浏览器窗口，谱图在本机处理。
+
+需要精修时，按官方说明安装 Windows x86-64 版 GSAS-II，再重新启动 AprXRD。如果顶栏仍显示「分析就绪」，双击包里的 `0_首次使用_环境自检.bat`，按提示选 GSAS-II 安装目录或其中的 `python.exe`，自检通过后重启工作站。[GSAS-II 官方 Windows 安装说明](https://advancedphotonsource.github.io/GSAS-II-tutorials/install-g2f-win.html)
+
+</details>
+
+<details>
+<summary>从源码运行与命令行批处理</summary>
+
+快速分析需要 Python 3.10 或更高版本，以及 NumPy 和 SciPy。在仓库根目录打开 PowerShell，使用准备好的 Python 环境运行：
 
 ```powershell
-python -I -B -m unittest discover -s validation -p "test_*.py"
-python -I -B validation/check.py
+python -m pip install numpy scipy
+$env:APRXRD_PYTHON = (Get-Command python.exe).Source
+& '.\1_双击启动精修界面.bat'
 ```
 
-更多操作见 [使用说明](使用说明.md) 和 [界面规范](docs/UI_SPEC.md)。项目许可及第三方声明见 [MIT License](LICENSE) 和 [THIRD_PARTY_NOTICE.md](THIRD_PARTY_NOTICE.md)。
+做精修时可将 `APRXRD_PYTHON` 指向 GSAS-II 配套的 `python.exe`。批处理前先运行环境自检，再执行 `.\2_命令行批量模式.bat --config .\job_config.json`。配置顶层为 `jobs` 数组，每项包含 `patterns`、有序的 `phases` 和 `mode`，可选 `instrument`、`radiation`。[使用说明](使用说明.md)
+
+</details>
+
+<details>
+<summary>许可与第三方声明</summary>
+
+AprXRD 自有代码采用 MIT 许可。上游代码、晶体学数据和 Inter 字体各有随附的许可与出处。[MIT 许可](LICENSE) · [第三方声明](THIRD_PARTY_NOTICE.md)
+
+</details>
