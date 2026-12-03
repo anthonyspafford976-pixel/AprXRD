@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light"><title>AprXRD · XRD 分析与精修工作站</title>
+  <link rel="icon" href="/aprxrd.ico" sizes="any"><link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/analysis.css">
+  <script defer src="/plot.js"></script><script defer src="/analysis_plot.js"></script><script defer src="/analysis.js"></script><script defer src="/app.js"></script>
+</head>
+<body>
+<header class="commandbar">
+  <div class="brand"><img src="/avatar-256.png" alt="" width="36" height="36"><h1>Apr<span>XRD</span></h1></div>
+  <div class="barSep"></div>
+  <div class="workModes" role="group" aria-label="工作模式">
+    <button id="modeQuick" aria-pressed="false" aria-controls="quickWorkspace">谱图分析</button>
+    <button id="modeRefine" aria-pressed="true" aria-controls="workspace">Rietveld 精修</button>
+  </div>
+  <nav aria-label="工作站命令">
+    <button id="sidebarBtn" class="iconbtn" aria-label="折叠工程栏" title="显示或折叠工程栏" aria-expanded="true"><i data-i="panel"></i></button>
+    <button id="exitExample" class="command" hidden>临时示例 · 退出</button>
+    <button id="openBtn" class="command"><i data-i="folder"></i>导入谱图</button>
+    <button id="runBtn" class="primary" disabled><i data-i="play"></i><span>开始精修 (已选 0 个样品)</span></button>
+    <button id="historyBtn" class="command" title="精修历史"><i data-i="history"></i><span>历史</span></button>
+    <button id="menuBtn" class="iconbtn" title="更多操作" aria-label="更多操作" aria-expanded="false"><i data-i="more"></i></button>
+    <div id="menu" class="menu" hidden><button id="menuExample"><i data-i="cube"></i>载入通用合成示例</button><button id="menuTemplate"><i data-i="download"></i>下载标准双列谱图模板 (.xy)</button><button id="guideBtn"><i data-i="book"></i>使用指南</button><button id="shutdownBtn"><i data-i="power"></i>关闭工作站</button></div>
+  </nav>
+  <button class="env" id="env" aria-haspopup="dialog" title="环境与依赖状态"><i></i><span>连接中</span></button>
+    <div class="exportGroup">
+      <button id="exportBtn" class="command" aria-expanded="false" aria-controls="exportMenu"><i data-i="download"></i>导出 ▾</button>
+      <div id="exportMenu" class="menu" hidden>
+        <div class="menuLabel">当前图</div>
+        <button id="exportPng">PNG（300 DPI）</button>
+        <button id="exportSvg">SVG（矢量）</button>
+        <div id="tableExports" hidden><div class="menuLabel">结果表</div><button id="qaXlsx">Excel (.xlsx)</button><button id="qaCsv">CSV</button></div>
+        <div class="menuLabel">谱线数据</div>
+        <button id="copyCurve">复制当前谱图到 Origin（TSV）</button>
+        <div id="resultFiles"></div>
+        <button id="openResultDir">打开当前精修结果目录</button>
+      </div>
+    </div>
+</header>
+<main id="workspace">
+  <aside class="explorer" aria-label="工程与图层">
+    <section class="box treebox"><div class="boxhead"><h2><i data-i="folder"></i>工程资源</h2></div>
+      <div id="tree"><details open><summary><i data-i="wave"></i>实验谱图 <small id="nFiles">0</small></summary><p class="treeHelp">点文件名预览，勾选加入本批精修。</p><div id="missingRecent"></div><div id="fileList" class="treeitems"></div></details>
+      <details open><summary><i data-i="cube"></i>已选物相 <small id="nPhases">0</small></summary><div id="phaseTree" class="treeitems"></div></details>
+      <details open><summary><i data-i="history"></i>近期结果 <small id="nResults">0</small></summary><div id="historyTree" class="treeitems"></div></details></div>
+    </section>
+    <section class="box info"><div class="boxhead"><h2><i data-i="scan"></i>数据概况</h2></div><dl><dt>谱图</dt><dd id="infoFile">—</dd><dt>扫描范围</dt><dd id="infoRange">—</dd><dt>数据点</dt><dd id="infoPoints">—</dd></dl></section>
+  </aside>
+  <div id="splitLeft" class="splitter" role="separator" aria-label="工程栏宽度" aria-orientation="vertical" tabindex="0"></div>
+  <section class="viewer" id="viewer" aria-label="衍射图谱">
+    <div class="plotTools" aria-label="谱图工具">
+      <h2 id="plotName">等待导入谱图</h2>
+      <div class="viewControls">
+        <button data-tool="zoom" aria-label="框选放大" title="框选放大，按 Shift 拖动平移" aria-pressed="true"><i data-i="boxZoom"></i></button>
+        <button id="zoomFit" aria-label="复位全谱" title="复位全谱"><i data-i="fit"></i></button>
+        <details id="displayMenu"><summary>显示</summary>
+          <div class="displayPanel"><div class="scaleGroup" role="group" aria-label="纵轴标度">
+            <span>纵轴</span><button data-scale="linear" aria-pressed="true">线性</button><button data-scale="sqrt" aria-pressed="false">√I</button><button data-scale="log" aria-pressed="false">Log</button>
+          </div><div id="layers" aria-label="图层"></div></div>
+        </details>
+      </div>
+    </div>
+    <div class="plotArea" id="plotArea"><canvas id="spectrum" aria-label="衍射强度与二倍衍射角交互图"></canvas>
+      <div id="welcome" class="welcome"><div class="emptyMark"><img src="/avatar-256.png" alt="" width="75" height="75"></div><h3>打开一份实验谱图</h3><p>导入谱图，添加 CIF，再选择与实验匹配的仪器参数。</p>
+        <button id="demoBtn" class="onDark"><i data-i="cube"></i>载入通用合成示例</button><button id="welcomeTemplate" class="onDark"><i data-i="download"></i>下载标准双列谱图模板 (.xy)</button></div>
+      <div id="dropCue" hidden>松开以导入文件</div>
+    </div>
+    <div class="viewBottom"><div id="legend" aria-label="可见谱线"></div>
+      <div id="cursor" aria-label="光标位置与原始强度">
+        <span class="readout"><span>2θ (°)</span><b id="cursorAngle">—</b></span>
+        <span class="readout" id="dReadout"><span>d (Å)</span><b id="cursorD">—</b></span>
+        <span class="readout"><span>I<sub>obs</sub></span><b id="cursorObs">—</b></span>
+        <span class="readout"><span>I<sub>calc</sub></span><b id="cursorCalc">—</b></span>
+        <span class="readout"><span>差值</span><b id="cursorDiff">—</b></span>
+      </div>
+    </div>
+  </section>
+  <div id="splitRight" class="splitter" role="separator" aria-label="分析栏宽度" aria-orientation="vertical" tabindex="0"></div>
+  <aside class="inspector" aria-label="精修分析">
+    <section class="box monitor"><div class="boxhead"><h2><i data-i="route"></i>精修流程</h2><span class="badge neutral" id="runState">待运行</span></div>
+      <ol class="steps" id="steps"><li>探底</li><li>精修</li><li>检核</li><li>复算</li></ol>
+      <div id="jobInfo" hidden><div class="runline"><b id="jobName"></b><span id="timer"></span></div><progress id="progress" max="100" value="0"></progress><div class="runline"><small id="runMeta"></small><button id="cancelBtn" class="linkbtn">中止任务</button></div>
+      <details id="logs"><summary>运行日志</summary><pre id="logText"></pre></details></div>
+    </section>
+    <section class="box analyze">
+      <div id="tabs" class="tabs" role="tablist" aria-label="分析视图">
+        <button id="tabSetup" role="tab" aria-selected="true" aria-controls="setup" data-panel="setup">精修设置</button>
+        <button id="tabResults" role="tab" aria-selected="false" aria-controls="outcome" data-panel="outcome">结果</button>
+        <button id="tabTrace" role="tab" aria-selected="false" aria-controls="trace" data-panel="trace">决策记录</button>
+      </div>
+      <div id="setup" class="tabbody" role="tabpanel" aria-labelledby="tabSetup">
+        <div class="sectiontop"><h3>物相模型</h3><button id="addCif" class="linkbtn"><i data-i="plus"></i>添加 CIF</button></div>
+        <div id="phaseList" class="phaseList"></div>
+        <div class="rule"></div><h3>样品模式</h3><div id="modes" class="seg"><button data-mode="powder" aria-pressed="true"><i data-i="cube"></i>常规粉末</button><button data-mode="layered" aria-pressed="false"><i data-i="layer"></i>层状强织构</button></div>
+        <div class="sectiontop"><h3>选择仪器</h3><button id="addInst" class="linkbtn">导入 .instprm</button></div><div class="formrow"><label>仪器参数<select id="instrument"></select></label><label>辐射源<select id="radiation"><option value="">随仪器</option><option value="cu">Cu Kα</option><option value="co">Co Kα</option><option value="mo">Mo Kα</option><option value="cr">Cr Kα</option><option value="fe">Fe Kα</option></select></label></div>
+        <div id="instLibrary"></div><section class="batchSummary"><h3>本批精修摘要</h3><dl class="detailgrid">
+          <dt>已选样品</dt><dd id="batchCount"></dd><dt>模式</dt><dd id="batchMode"></dd>
+          <dt>织构主相</dt><dd id="batchPrimary"></dd><dt>仪器文件</dt><dd id="batchInstrument"></dd>
+        </dl><p id="selectionHint" class="hint"></p></section>
+      </div>
+      <div id="outcome" class="tabbody" role="tabpanel" aria-labelledby="tabResults" hidden></div>
+      <div id="trace" class="tabbody" role="tabpanel" aria-labelledby="tabTrace" hidden></div>
+    </section>
+  </aside>
+</main>
+<main id="quickWorkspace" aria-label="快速分析工作区" hidden></main>
+<footer><span class="footbrand"><i data-i="grid"></i> 本地工作区</span><span id="footerState">就绪</span><span id="footerRight">AprXRD</span></footer>
+<input type="file" id="instFile" accept=".instprm" hidden><input type="file" id="relocate" hidden><input type="file" id="patterns" multiple accept=".raw,.xy,.xye,.txt,.dat" hidden><input type="file" id="cifs" multiple accept=".cif" hidden>
+<dialog id="dialog" aria-labelledby="dialogTitle"><div class="dialogHead"><h2 id="dialogTitle"></h2><button type="button" id="closeDialog" class="iconbtn" aria-label="关闭"><i data-i="close"></i></button></div><div id="dialogBody"></div><div id="dialogActions"></div></dialog>
+<div id="notice" role="status" hidden></div>
+</body></html>

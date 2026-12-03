@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+
+# Build & Release artifacts
+build/
+dist/
+release/
+releases/
+.build_cache/
+work/
+outputs/
+
+# Local IDE / OS / temp
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+local_env.json
+.studio/
+.codex_*
+# Local measurements and generated refinement outputs
+input_data/
+results/
+job_config.json

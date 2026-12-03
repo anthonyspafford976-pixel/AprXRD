@@ -1,0 +1,104 @@
+.workModes,.qa-switch,.qa-tabs,.qa-toolset {display:inline-flex; align-items:center; gap:2px}
+.workModes,.qa-switch {padding:2px; border:1px solid var(--line); background:#F8F2E5; border-radius:7px}
+.workModes button,.qa-switch button,.qa-tabs button {padding:5px 10px; border:1px solid transparent; border-radius:5px; white-space:nowrap; font-size:14px; color:var(--muted)}
+.workModes [aria-pressed="true"],.qa-switch [aria-pressed="true"],.qa-tabs [aria-pressed="true"] {border-color:#E1C68B; color:#5E4310; background:var(--tint); font-weight:650}
+#quickWorkspace {display:grid; flex:1; min-height:0; grid-template-columns:clamp(290px,23.5vw,350px) minmax(0,1fr); padding:9px 16px 0; gap:9px}
+.qa-left,.qa-settings,.qa-center {display:flex; flex-direction:column; gap:9px; min-width:0; min-height:0}
+.qa-settings {flex:1; overflow:auto; scrollbar-width:thin; scrollbar-color:#D7CCB6 transparent}
+.qa-execute {padding:10px 12px}
+.qa-execute #qaStatus:not(:empty) {margin-bottom:7px}
+.qa-execute .qa-run {width:100%; min-height:42px}
+.qa-left details.box>summary {padding:8px 13px; font-weight:600}
+.qa-phase {display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:7px; padding:9px 12px}
+.qa-phase label {font-weight:600}
+.qa-left .qa-phase select {margin:0}
+#qaRefStatus:not(:empty) {padding:0 12px 8px}
+.qa-controls details {margin-top:10px}
+#quickWorkspace h2 {font-size:14px; font-weight:650}
+#quickWorkspace h3 {font-size:14px; font-weight:650}
+#quickWorkspace .welcome h3 {font-size:21px}
+.qa-left .box {flex:none}
+.qa-pad {padding:0 13px 10px; min-width:0}
+.qa-left label {font-size:14px; color:var(--muted)}
+.qa-left select,.qa-left input[type="number"] {width:100%; margin-top:3px; padding:5px 6px; background:var(--paper); border:1px solid #DED2BA; border-radius:5px; color:var(--ink); font-family:inherit; font-size:14px}
+.qa-left input[type="checkbox"],.qa-layeropts input {accent-color:var(--active)}
+.qa-fields {display:grid; min-width:0; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; margin:6px 0}
+.qa-left .qa-check {display:flex; align-items:center; gap:5px; margin-top:9px; color:var(--ink)}
+.qa-left .qa-check input,.qa-layeropts input {margin:0}
+.qa-sample-box .boxhead small {color:var(--muted); font-size:14px; font-weight:500}
+#qaSamples {max-height:38vh; overflow:auto; margin:0 10px 9px; scrollbar-width:thin}
+.qa-sample {display:grid; grid-template-columns:14px 8px minmax(0,1fr) auto; gap:5px; align-items:center; min-height:33px; padding:3px 7px; border-radius:4px; cursor:grab}
+.qa-sample.active {background:var(--tint); box-shadow:inset 2px 0 var(--accent)}
+.qa-sample input[type="checkbox"] {margin:0}
+.qa-short {text-align:left; text-overflow:ellipsis; white-space:nowrap; overflow:hidden; color:var(--ink); font-size:14px; padding:3px 1px}
+.qa-alias {width:100%; min-width:0; font-size:14px; background:white; border:1px solid var(--accent); border-radius:3px}
+.qa-dot {display:inline-block; width:7px; height:7px; border-radius:100%; background:var(--sample-color)}
+.qa-color-0 {--sample-color:#D99018}.qa-color-1 {--sample-color:#2B7BBA}.qa-color-2 {--sample-color:#2F9B7A}
+.qa-color-3 {--sample-color:#D95B6A}.qa-color-4 {--sample-color:#7C60B8}.qa-color-5 {--sample-color:#C86432}
+.qa-transfer {align-self:stretch; color:#654711; background:#FFF8E4; border-color:#E8D7AF; white-space:normal; text-align:center}
+.qa-transfer:disabled,.qa-tools button:disabled,.qa-ref-actions button:disabled {opacity:.46}
+.qa-viewer {display:flex; flex-direction:column; flex:1; min-height:210px; background:var(--paper)}
+.qa-tools,.qa-out-head {display:flex; flex:none; align-items:center; gap:8px 12px; padding:8px 12px; background:var(--card); border-bottom:1px solid var(--line)}
+.qa-out-head {justify-content:space-between}
+.qa-out-head label,.qa-tools label {display:inline-flex; gap:5px; align-items:center; white-space:nowrap; color:var(--muted)}
+.qa-tools {min-width:0; overflow-x:auto; scrollbar-width:thin}
+.qa-tools select {width:auto; margin:0}
+.qa-tools input[type="range"] {width:clamp(48px,6vw,85px); accent-color:var(--active)}
+.qa-toolset {margin-left:auto}
+.qa-toolset button {white-space:nowrap; padding:4px 8px; min-height:30px; border:1px solid var(--line); border-radius:5px; background:var(--paper)}
+.qa-toolset [aria-pressed="true"] {background:var(--tint); border-color:#D9AA57; color:#60450B}
+.qa-plot-area {position:relative; flex:1; min-height:110px; min-width:0}
+#qaCanvas {position:absolute; inset:0; width:100%; height:100%; touch-action:none}
+.qa-underplot {flex:none; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:4px 12px; padding:5px 10px; min-height:31px; font-size:14px; color:var(--muted); background:var(--card); border-top:1px solid var(--line)}
+.qa-layeropts,.qa-layeropts label,.qa-ref-actions {display:flex; align-items:center; gap:7px}
+.qa-layeropts label {gap:3px}
+.qa-output {height:clamp(178px,25vh,265px); display:flex; flex:none; flex-direction:column; min-height:98px; max-height:31vh}
+#qaResults {overflow:auto; min-width:0; scrollbar-width:thin}
+.qa-table {width:100%; border-collapse:collapse; color:var(--ink); font-size:14px; font-variant-numeric:tabular-nums}
+.qa-table td,.qa-table th {padding:5px 6px; border-bottom:1px solid var(--grid); text-align:right; white-space:nowrap}
+.qa-table th {position:sticky; top:0; z-index:1; text-align:right; font-weight:550; color:#6B6050; background:#F8F4EA}
+.qa-table td:first-child,.qa-table th:first-child {text-align:left}
+.qa-table .qa-focus {background:var(--tint)}
+.qa-table .qa-alert {color:#8F4C27; white-space:normal; min-width:105px}
+.qa-output .qa-note {margin:6px 9px; color:var(--muted); font-size:14px}
+.qa-output details {padding:5px 9px; font-size:14px}
+.qa-output details.qa-state {padding:0; color:#8F4C27}
+.qa-state p {margin-top:5px; text-align:left}
+.qa-output details .qa-table {margin:4px 0}
+.qa-summary {table-layout:fixed}
+.qa-summary th,.qa-summary td {overflow:hidden; text-overflow:ellipsis; padding:7px 12px}
+.qa-summary td:last-child {white-space:normal; overflow-wrap:anywhere}
+.qa-summary tbody tr:nth-child(even):not(.qa-focus) {background:#FAF7EF}
+.qa-tabs button {flex:1}
+.qa-tabs {display:flex; padding:5px 7px; border-bottom:1px solid var(--line); margin-bottom:12px}
+#qaStatus {margin-top:5px; min-height:0; font-size:14px; color:var(--muted); overflow-wrap:anywhere}
+#qaStatus.error {color:#973F33}
+.qa-ref-scroll .qa-reftable input[type="number"] {text-align:right}
+.qa-ref-scroll {max-height:29vh; overflow:auto; scrollbar-width:thin}
+.qa-ref-scroll .qa-table td,.qa-ref-scroll .qa-table th {padding:3px 2px}
+.qa-ref-scroll .qa-reftable input {width:100%; min-width:0; margin:0; padding:2px; font-size:14px; border-color:transparent; background:transparent; appearance:textfield}
+.qa-reftable {table-layout:fixed}
+.qa-reftable th:nth-child(-n+5) {width:10%}
+.qa-ref-scroll .qa-reftable input[type="checkbox"] {width:13px; height:13px; appearance:auto}
+.qa-ref-scroll .qa-reftable td:nth-child(-n+2),.qa-ref-scroll .qa-reftable th:nth-child(-n+2) {text-align:center}
+.qa-reftable th:last-child {width:20px}
+.qa-reftable input::-webkit-inner-spin-button {display:none}
+.qa-ref-scroll .qa-reftable input:hover,.qa-ref-scroll .qa-reftable input:focus {border-color:var(--line); background:var(--paper)}
+.qa-reftable .qa-remove {font-size:14px; color:var(--muted); padding:0 2px}
+.qa-ref-actions {justify-content:space-between}
+.qa-ref-box .hint {font-size:14px}
+.qa-left .emptySmall,.qa-output .emptySmall {padding:8px;text-align:left}
+.qa-fields input:invalid {border-color:#CF8F71}
+@media(min-width:701px) and (max-width:1050px) {
+  #quickWorkspace {grid-template-columns:265px minmax(0,1fr); padding:7px 8px 0; gap:6px}
+  .qa-tools {gap:6px; padding:6px}
+}
+@media(max-width:700px) {
+  .workModes {gap:0; padding:1px}.workModes button {padding:4px;font-size:14px}
+  .commandbar {flex-wrap:wrap; height:auto; min-height:52px; padding-block:4px}
+  #quickWorkspace {display:flex; flex-direction:column; padding:7px; gap:7px}
+  .qa-settings {overflow:visible}
+  .qa-viewer {flex:none; height:56vh; min-height:340px}
+  .qa-center {order:0}.qa-left {order:1}
+  .qa-output {max-height:280px}.qa-box .boxhead{min-height:32px}
+}

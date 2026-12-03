@@ -1,0 +1,79 @@
+<aside class="qa-left" aria-label="样品与参考">
+  <div class="qa-settings">
+  <section class="box qa-sample-box">
+    <div class="boxhead"><h2>样品 <small id="qaCount">0</small></h2></div>
+    <button id="qaMissing" class="linkbtn" hidden>查看失联文件并重新定位</button><div id="qaSamples"></div>
+  </section>
+  <section class="box qa-controls">
+    <div class="qa-tabs" role="group" aria-label="分析类型"><button id="qaFitTab" aria-pressed="true">特征峰拟合</button><button id="qaTextureTab" aria-pressed="false">择优取向</button></div>
+    <div class="qa-pad">
+      <div id="qaFitInputs">
+        <h3>共同峰窗口</h3><div class="qa-fields"><label>起始 2θ (°)<input id="qaRoiL" type="number" step="any" min="0" max="180"></label>
+          <label>终止 2θ (°)<input id="qaRoiH" type="number" step="any" min="0" max="180"></label></div>
+        <label>Δ2θ 参考<select id="qaRefCenter"></select></label>
+        <label id="qaManualCenterBox" hidden>参考峰位 2θ (°)<input type="number" min="0" max="180" step="any" id="qaManualCenter"></label>
+        <details><summary>Scherrer 参数</summary><div class="qa-fields"><label>形状因子 K<input type="number" id="qaK" step="any" min="0.01" value="0.9"></label>
+          <label>仪器 FWHM (°)<input id="qaIB" type="number" step="any" min="0" value="0"></label></div>
+          <p class="hint">仪器峰宽填 0 时报告表观相干衍射尺寸。</p></details>
+      </div>
+      <div id="qaTexInputs" hidden>
+        <h3>共同扫描范围</h3><div class="qa-fields"><label>起始 2θ (°)<input id="qaRangeL" type="number" step="any" value="5"></label>
+          <label>终止 2θ (°)<input id="qaRangeH" type="number" step="any" value="120"></label></div>
+        <div class="qa-fields"><label>目标反射族<select id="qaFamily"><option value="00l">00l</option><option value="h00">h00</option><option value="0k0">0k0</option><option value="manual">手动指定</option></select></label>
+          <label>实测强度<select id="qaIntensity"><option value="area">积分面积</option><option value="height">净峰高</option></select></label></div>
+        <p class="hint" id="qaHklBox" hidden>在理论反射表的「目标」列勾选反射。</p>
+      </div>
+    </div>
+  </section>
+  <section class="box qa-box">
+    <div class="qa-phase"><label for="qaPhase">物相</label><select id="qaPhase"></select><button id="qaAddCif" class="linkbtn">导入 CIF</button></div>
+    <div id="qaRefStatus" class="hint" aria-live="polite"></div>
+  </section>
+  <details class="box qa-box"><summary>辐射与预处理</summary>
+    <div class="qa-pad"><div class="qa-fields">
+      <label>辐射源<select id="qaSource"><option value="cu">Cu Kα1</option><option value="co">Co Kα1</option><option value="mo">Mo Kα1</option><option value="custom">自定义</option></select></label>
+      <label>λ₁ (Å)<input id="qaWave" type="number" value="1.5406" min="0.05" max="5" step="any"></label>
+    </div>
+    <label class="qa-check"><input id="qaStrip" type="checkbox">Rachinger 扣除 Kα₂</label>
+    <div class="qa-fields" id="qaK2" hidden><label>λ₂ (Å)<input id="qaWave2" type="number" step="any" value="1.5444"></label>
+      <label>I₂ / I₁<input id="qaRatio" type="number" step="0.01" min="0" max="1" value="0.5"></label></div>
+    </div>
+  </details>
+  <details id="qaRefPanel" class="box qa-ref-box"><summary>理论反射表</summary>
+    <div class="qa-pad"><button id="qaReloadRef" class="linkbtn">从 CIF 生成</button><div class="qa-ref-scroll"><table class="qa-table qa-reftable"><thead><tr><th class="qa-target-col" hidden>目标</th><th title="纳入 Harris TC">TC</th><th>h</th><th>k</th><th>l</th><th>2θ (°)</th><th>I₀</th><th></th></tr></thead><tbody id="qaRefBody"></tbody></table></div>
+      <div class="qa-ref-actions"><button id="qaAddRef" class="linkbtn">＋ 添加一行</button>
+        <div><button id="qaTcAll" class="linkbtn" title="将所有反射纳入 Harris TC">全选 TC</button><button id="qaTcNone" class="linkbtn" title="清空 Harris TC 反射选择">清空 TC</button></div></div>
+      <p class="hint" id="qaRefCount"></p>
+      <p class="hint">可手动录入参考强度，用于计算 Harris TC 和 Lotgering F。</p></div>
+  </details>
+  <div id="qaDiagnosis" aria-live="polite" hidden></div>
+  <button id="qaTransfer" class="btn qa-transfer"><i data-i="route"></i>将当前样品送入全谱精修</button>
+  </div>
+  <div class="box qa-execute"><div id="qaStatus" role="status"></div>
+    <button id="qaRun" class="primary qa-run" disabled><i data-i="play"></i><span>批量拟合</span></button></div>
+</aside>
+<section class="qa-center">
+  <section class="box qa-viewer">
+    <div class="qa-tools"><div class="qa-switch" role="group" aria-label="绘图模式">
+      <button id="qaStack" aria-pressed="true">堆叠</button><button id="qaOverlay" aria-pressed="false">局部叠加</button>
+    </div>
+      <label>归一化<select id="qaNorm"><option value="raw">原始强度</option><option value="global">各自全谱峰高</option><option value="local">窗口峰高</option></select></label>
+      <label id="qaGapBox">间距<input id="qaGap" type="range" min="0.1" max="2" step="0.1" value="1"></label>
+      <div class="qa-toolset"><button data-qa-tool="window" aria-pressed="false" title="拖动选择峰拟合角区">选峰区</button>
+        <button id="qaFull" title="复位全谱" aria-label="复位全谱"><i data-i="fit"></i></button></div>
+    </div>
+    <div class="qa-plot-area"><canvas id="qaCanvas" aria-label="多样品粉末衍射对比图"></canvas>
+      <div id="qaWelcome" class="welcome"><div class="emptyMark"><img src="/avatar-256.png" alt=""></div><h3>比较一组实验谱图</h3>
+        <p>导入谱图即可拟合特征峰。取向分析可添加 CIF 或手动输入参考反射。</p>
+        <button id="qaExample" class="onDark">载入通用合成示例</button><button id="qaTemplate" class="onDark"><i data-i="download"></i>下载标准双列谱图模板 (.xy)</button></div></div>
+    <div class="qa-underplot"><div class="qa-layeropts">
+      <label><input id="qaShowRef" type="checkbox" checked>参考峰</label><label><input id="qaShowFits" type="checkbox" checked>拟合线</label>
+      <label><input id="qaShowPeaks" type="checkbox" checked>峰位</label>
+    </div><span id="qaCursor">2θ — · d —</span></div>
+  </section>
+  <section class="box qa-output">
+    <div class="qa-out-head"><h2 id="qaOutputTitle">特征峰拟合结果</h2><label><input type="checkbox" id="qaMoreColumns">详细参数</label></div><div id="qaResults" aria-live="polite"></div>
+  </section>
+</section>
+<input id="qaFiles" type="file" accept=".raw,.xy,.xye,.txt,.dat" multiple hidden>
+<input id="qaCif" type="file" accept=".cif" hidden>

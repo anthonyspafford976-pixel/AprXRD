@@ -1,0 +1,17 @@
+AprXRD 快速分析 · 离线数据来源
+
+谱图读取沿用本工具包 bin/powder.py 的 read_text_pattern。Bruker RAW 单扫描
+布局和计数取值沿用 GSAS-II 的 G2pwd_BrukerRAW。归档条款见 LICENSE-GSAS-II.txt。
+
+CIF 采用本项目 cif_prefit_worker 的倒易点、系统消光、同 d 反射归并及粉末
+洛伦兹–偏振口径。优先读取已索引、明确列出粉末相对强度的反射表。结构计算
+使用 GSAS-II atmdata.XrayFF 的中性原子因子（Cromer–Waber，International
+Tables Vol. IV）、占位率和 CIF 中的等方位移参数。结构强度不包含异常散射、
+完整各向异性位移或仪器效应；编辑 I₀ 可采用已知随机粉末标样。对称等价
+反射合并计数，重叠而不等价的反射在取向统计中排除。
+
+显式对称操作优先；缺省时使用从 spglib 2.6.0 对称性表导出的 530 个 Hall
+设置。未指明原点选择时使用常规原点 2，菱方默认六方轴 H；采用的设置会在
+界面列出。三斜 P1 只在 CIF 明示时使用。静态数据与许可证随包提供。
+https://spglib.readthedocs.io/
+https://gsas-ii.readthedocs.io/
